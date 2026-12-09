@@ -3,6 +3,9 @@ project
 Model/ModelTest
 
 build
+/Build/
+/.apptool.config
+/Buildcatan-build-*.log
 
 *todo2*
 
@@ -11,5 +14,8 @@ build
 *idea*
 
 cmake-build-debug
+/.qmake.stash
+/Makefile
+/*.pro.user*
 
 RandomLog.txt

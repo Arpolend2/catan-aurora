@@ -2,17 +2,24 @@
 #define _BOARDS_H_
 
 #include <vector>
+#include <array>
 #include <unordered_map>
 #include <memory>
+#include <set>
+#include <string>
 #include <random.h>
+#include <iosfwd>
+#include "BoardTopology.h"
 
 namespace Board {
 
 constexpr int TERRITORIESNUM = 5;
+using TradeAmounts = std::array<int, TERRITORIESNUM>;
 constexpr int FIELDHEIGHT = 11;
 constexpr int FIELDWIDTH = 21;
 constexpr int HEXESNUM = 19;
 constexpr int HEXVERTNUM = 6;
+constexpr int RANDOM_FOG_RESOURCE = 8;
 
 enum class PlayerNum {
     NONE,
@@ -28,7 +35,28 @@ enum class Resource {
     ORE,
     CLAY, //глина
     TREE,
-    WHEAT //пшеница
+    WHEAT, //пшеница
+    SEA,
+    GOLD,
+    DESERT = 9,
+    TUNDRA,
+    ORIGINAL_DESERT
+};
+
+inline bool isWater(Resource resource) {
+    return resource == Resource::SEA || resource == Resource::DESERT ||
+           resource == Resource::TUNDRA || resource == Resource::ORIGINAL_DESERT;
+}
+
+inline bool isWater(int resource) {
+    return isWater(static_cast<Resource>(resource));
+}
+
+struct Harbor {
+    std::pair<int, int> first;
+    std::pair<int, int> second;
+    std::pair<int, int> hexCenter;
+    Resource resource;
 };
 
 enum class DevelopmentCard {
@@ -45,8 +73,29 @@ enum class BuildingType {
     VILLAGE,
     CITY,
     ROAD,
-    DevCard
+    DevCard,
+    SHIP
 };
+
+enum class MapLayout { CLASSIC, ISLANDS, ARCHIPELAGO, LARGE_ISLANDS, DESERTS, GENERATED, CUSTOM, FOG,
+                       SAHARA, LOST_OASES, PROMISED_LAND, SANNIKOV, HOPE_ISLAND };
+
+struct CustomMap {
+    std::vector<utility::cellInfo> tiles;
+    std::vector<Harbor> harbors;
+};
+
+struct ScoreBreakdown {
+    int villages = 0;
+    int cities = 0;
+    int victoryCards = 0;
+    int longestRoute = 0;
+    int largestArmy = 0;
+};
+
+std::vector<Coordinate> customMapCenters();
+bool validateCustomMap(const CustomMap& map, std::string* error = nullptr);
+bool separatedCustomRedNumbers(const CustomMap& map);
 
 class Cell {
 public:
@@ -65,6 +114,7 @@ public:
     bool marked = false;
 
 protected:
+    friend class Catan;
 
     BuildingType type = BuildingType::NONE;
     PlayerNum player = PlayerNum::NONE;
@@ -94,6 +144,7 @@ public:
     bool robbersIsHere() const;
 
 private:
+    friend class Catan;
     Resource re;
     int num;
     bool robbers;
@@ -120,6 +171,7 @@ public:
     int checkResourceNum(Resource re);
 
 private:
+    friend class Catan;
     PlayerNum id;
     int victory_points = 0;
     int knights = 0;
@@ -129,13 +181,23 @@ private:
 
 class Catan {
 public:
-    Catan(utility::Random& ran, int gamersNum_);
+    Catan(utility::Random& ran, int gamersNum_, bool balanced = false,
+          MapLayout layout = MapLayout::CLASSIC, const CustomMap* customMap = nullptr,
+          bool legacyPromisedLand = false, bool legacyHopeIsland = false);
 
     void settle(BuildingType s, int x, int y);
     void giveResources(int cubes_num);
+    void giveStartingResources(int vertex_x, int vertex_y);
     Resource setRobbers(int hex_num);
+    bool moveRobbers(int hex_num);
 
     bool trade(Resource re_for_trade, Resource need_re);
+    bool canOfferTrade(const TradeAmounts& amounts) const;
+    bool canTrade(const TradeAmounts& amounts, PlayerNum partner = PlayerNum::NONE) const;
+    bool trade(const TradeAmounts& amounts, PlayerNum partner = PlayerNum::NONE);
+    int tradeRate(PlayerNum player, Resource resource) const;
+    const std::vector<Harbor>& getHarbors() const;
+    bool isHarborVisible(const Harbor& harbor) const;
 
     DevelopmentCard buildDevCard();
     void playDevCard(DevelopmentCard card, int extraData);
@@ -147,9 +209,32 @@ public:
     const std::unordered_map<Resource, int>& getPlayerResources(PlayerNum playerID) const;
     const std::unordered_map<DevelopmentCard, int>& getPlayerDevCards(PlayerNum playerID) const;
     std::vector<int> getVictoryPoints() const;
+    ScoreBreakdown getScoreBreakdown(PlayerNum player) const;
     const std::unique_ptr<Cell>& getFieldCell(int x, int y) const;
     const std::unique_ptr<Hexagon>& getHex(int indx) const;
     int getRobbersIndx() const;
+    int getHexCount() const;
+    int getFieldHeight() const;
+    int getFieldWidth() const;
+    std::vector<Resource> routeTerrain(int x, int y) const;
+    bool hasSea() const;
+    bool isFog(int hex) const;
+    std::vector<Resource> takeDiscoveries();
+    bool canMoveShip(int x, int y) const;
+    bool canMoveShipTo(int fromX, int fromY, int toX, int toY);
+    bool moveShip(int fromX, int fromY, int toX, int toY);
+    void startTurn();
+    int getPirateIndex() const;
+    bool movePirate(int hex);
+    bool playKnightPirate(int hex);
+    bool playKnightRobbers(int hex);
+    std::vector<PlayerNum> raiderVictims(bool pirate) const;
+    Resource stealFrom(PlayerNum victim, bool pirate);
+    bool discardResource(PlayerNum player, Resource resource);
+    int freeRoutesRemaining() const;
+    void finishFreeRoutes();
+    int getPendingGold(PlayerNum player) const;
+    bool chooseGoldResource(PlayerNum player, Resource resource);
 
     void changeCurPlayer(PlayerNum new_player);
 
@@ -158,15 +243,31 @@ public:
 
     void gotoNextGamePhase();
     bool isFinished();
+    void save(std::ostream& out) const;
+    bool load(std::istream& in);
 
 private:
     std::vector<std::vector<std::unique_ptr<Cell>>> field;
     std::vector<std::unique_ptr<Hexagon>> hexes;
+    std::vector<Harbor> harbors;
     mutable std::unordered_map<PlayerNum, std::unique_ptr<Player>> players;
-    int robbers_hex = 17;
+    int robbers_hex = -1;
     PlayerNum cur_player = PlayerNum::NONE;
     int gamersNum = 0;
     bool is_beginning = true;
+    MapLayout layout_;
+    bool legacy_promised_land_;
+    bool legacy_hope_island_;
+    std::unique_ptr<BoardTopology> topology_;
+    std::vector<bool> fog_;
+    std::vector<bool> random_fog_;
+    std::vector<Resource> discoveries_;
+    std::pair<int, int> last_setup_village_ = {-1, -1};
+    int pirate_hex_ = -1;
+    int free_routes_ = 0;
+    bool ship_moved_ = false;
+    std::set<Coordinate> new_ships_;
+    std::unordered_map<PlayerNum, int> pending_gold_;
 
     PlayerNum last_roads_record_holder = PlayerNum::NONE;
     int roads_record = 4;
@@ -180,6 +281,15 @@ private:
     };
 
     void setKnightRecord(int new_record);
+    void awardKnight();
+    void balanceNumbers();
+    bool hasAdjacentRedNumbers() const;
+    void separateRandomFogNumbers();
+    void createMaritimeBoard(const CustomMap* customMap);
+    void updateTopology();
+    void discoverAtRoute(int x, int y);
+    bool seaEdgeBlocked(int x, int y) const;
+    bool canBuildMaritime(BuildingType mod, int x, int y) const;
 
     int findRoadsRecord(const std::unique_ptr<Cell>& v);
     void setRoadsRecord(int new_record);

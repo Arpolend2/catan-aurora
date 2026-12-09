@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1155" viewBox="0 0 1000 1155">
+  <defs>
+    <clipPath id="hex"><path d="M500 0 1000 289V866L500 1155 0 866V289Z"/></clipPath>
+    <linearGradient id="depth" x2=".7" y2="1">
+      <stop stop-color="#248fa9"/><stop offset=".5" stop-color="#156589"/><stop offset="1" stop-color="#153d65"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".3" y2="1">
+      <stop stop-color="#a1d5ce" stop-opacity=".48"/><stop offset="1" stop-color="#2e8fa6" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1">
+      <stop stop-color="#0f355f" stop-opacity=".08"/><stop offset="1" stop-color="#0c294d" stop-opacity=".48"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#hex)">
+    <path fill="url(#depth)" d="M0 0H1000V1155H0Z"/>
+    <path fill="url(#light)" d="M-120 300C60 380 135 140 315 145 245 190 230 270 310 295 490 350 545 85 740 80 650 130 655 230 755 245 910 270 990 130 1120 180L1120 610C790 495 470 650 150 560-20 510-100 465-120 440Z"/>
+    <path fill="url(#dark)" d="M-120 545C70 610 160 340 360 340 275 400 305 495 405 500 595 515 665 280 875 310 790 345 785 445 890 465 990 485 1060 420 1120 400L1120 1040C680 845 325 930-120 845Z"/>
+    <path fill="url(#light)" d="M-120 755C75 810 180 580 365 590 300 635 310 705 390 725 595 780 675 510 865 525 790 565 780 645 870 670 995 705 1050 610 1120 625L1120 940C870 825 635 1000 380 940 165 890 20 1010-120 1070Z"/>
+    <path fill="url(#light)" d="M650-100C560 40 565 190 695 270 800 335 955 300 1120 410L1120 625C900 485 745 555 625 445 475 310 450 90 545-100Z"/>
+    <path fill="url(#dark)" d="M-120 1040C110 1115 240 850 450 865 365 910 365 990 465 1010 655 1050 780 840 970 860 900 910 935 985 1120 960V1250H-120Z"/>
+  </g>
+</svg>

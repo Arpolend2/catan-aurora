@@ -1,6 +1,7 @@
 #pragma once
 
 #include <random>
+#include <iosfwd>
 #include <vector>
 
 namespace utility {
@@ -19,6 +20,8 @@ public:
     int getRandomNumberFromTo(int from, int to);
 
     std::vector<cellInfo>& generateResourcesAndNumbers();
+    void save(std::ostream& out) const;
+    bool load(std::istream& in);
 
 private:
     std::mt19937 random_;

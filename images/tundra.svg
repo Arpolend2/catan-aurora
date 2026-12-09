@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1155" viewBox="0 0 1000 1155">
+  <defs>
+    <clipPath id="hex"><path d="M500 0 1000 289V866L500 1155 0 866V289Z"/></clipPath>
+    <linearGradient id="ground" x2="0.8" y2="1">
+      <stop stop-color="#dce8df"/><stop offset=".55" stop-color="#a8bab3"/><stop offset="1" stop-color="#748d86"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#hex)">
+    <path fill="url(#ground)" d="M0 0H1000V1155H0Z"/>
+    <path fill="#f3f5e9" opacity=".8" d="M-50 380Q110 290 235 355T520 320Q700 260 780 320T1050 290V-40H-50ZM-60 820Q120 710 270 760T550 750Q720 685 850 735T1060 710V920Q880 870 740 940T440 900Q240 850 80 950L-60 960Z"/>
+    <path fill="#c6d6c6" opacity=".65" d="M-80 480Q95 405 260 450T550 435Q735 380 870 435T1080 415V565Q880 520 720 580T400 550Q200 510-80 615Z"/>
+    <g fill="none" stroke="#718982" stroke-linecap="round" opacity=".6">
+      <path stroke-width="8" d="M82 656l22-22 18 18m45 17 20-30 20 24M650 635l18-26 20 20m90 22 17-22 19 24M322 1004l18-25 16 24m266 4 18-21 17 19"/>
+      <path stroke-width="5" d="M300 180l18-16 20 15m355 8 15-19 18 17M112 521l19-14 17 14m478 304 18-14 19 16"/>
+    </g>
+    <g fill="#75847b" opacity=".48">
+      <ellipse cx="243" cy="610" rx="20" ry="9"/><ellipse cx="777" cy="535" rx="27" ry="11"/>
+      <ellipse cx="484" cy="970" rx="24" ry="10"/><ellipse cx="841" cy="965" rx="18" ry="8"/>
+    </g>
+  </g>
+</svg>

@@ -1,17 +1,15 @@
 #include "random.h"
-#include <fstream>
-#include <vector>
 #include <algorithm>
+#include <istream>
+#include <ostream>
 
 int utility::Random::getRandomNumberFromTo(int from, int to) {
     std::uniform_int_distribution<int> cut(from, to);
     return cut(random_);
 }
 
-utility::Random::Random(unsigned int seed) : random_(std::random_device()()), cells(19) {
+utility::Random::Random(unsigned int seed) : random_(seed), cells(19) {
     std::mt19937 generator(seed);
-    std::ofstream fout("/usr/share/CatanImages/RandomLog.txt", std::ios_base::app);
-    fout << seed << '\n';
 
     std::vector<int> numbers = {2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12};
     std::shuffle(numbers.begin(), numbers.end(), generator);
@@ -33,4 +31,12 @@ utility::Random::Random(unsigned int seed) : random_(std::random_device()()), ce
 
 std::vector<utility::cellInfo>& utility::Random::generateResourcesAndNumbers() {
     return cells;
+}
+
+void utility::Random::save(std::ostream& out) const {
+    out << random_ << '\n';
+}
+
+bool utility::Random::load(std::istream& in) {
+    return static_cast<bool>(in >> random_);
 }

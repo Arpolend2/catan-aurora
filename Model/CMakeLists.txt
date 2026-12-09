@@ -12,11 +12,16 @@ add_executable(
         Test/testGraph.cpp
         Test/testCanBuild.cpp
         Test/testHexes.cpp
+        Test/testMaritime.cpp
+        Test/testCustomMap.cpp
+        Test/testFog.cpp
         Test/testRoadsRecord.cpp
         ../Utility/random.cpp
         ../Utility/random.h
         ${CMAKE_CURRENT_SOURCE_DIR}/Board.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/Board.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/BoardTopology.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/BoardTopology.h
 )
 
 target_include_directories(

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1155" viewBox="0 0 1000 1155">
+  <defs>
+    <clipPath id="hex"><path d="M500 0 1000 289V866L500 1155 0 866V289Z"/></clipPath>
+    <linearGradient id="sky" x2=".6" y2="1">
+      <stop stop-color="#aebdba"/><stop offset=".48" stop-color="#748d96"/><stop offset="1" stop-color="#465b75"/>
+    </linearGradient>
+    <linearGradient id="mist" x2=".2" y2="1">
+      <stop stop-color="#eef0d9" stop-opacity=".48"/><stop offset="1" stop-color="#a8bfbd" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2=".6" y2="1">
+      <stop stop-color="#304961" stop-opacity=".08"/><stop offset="1" stop-color="#304961" stop-opacity=".38"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#hex)">
+    <path fill="url(#sky)" d="M0 0H1000V1155H0Z"/>
+    <path fill="url(#mist)" d="M-120 350C-40 250 45 255 100 300 70 170 220 130 290 215 305 70 490 105 505 230 585 145 705 185 705 285 820 215 935 270 940 350 1035 300 1120 355 1120 440V690C815 560 570 650 350 565 135 480 0 620-120 580Z"/>
+    <path fill="url(#shadow)" d="M-120 590C-40 480 90 485 150 555 140 425 310 380 385 485 435 355 610 405 605 530 725 450 870 510 870 625 1000 560 1090 625 1120 700V1180C760 980 470 1100 210 995 65 940-35 1015-120 1020Z"/>
+    <path fill="url(#mist)" d="M100-100C45 70 135 170 260 165 210 285 305 395 440 365 430 500 570 565 690 495 755 615 945 575 1015 690L1120 880V1060C940 895 725 970 570 850 375 695 315 710 210 550 90 370-30 275-120 245V-100Z"/>
+    <path fill="url(#mist)" d="M-120 835C-35 720 80 720 140 775 130 655 300 605 370 715 420 590 590 640 590 755 695 665 830 705 855 815 985 750 1075 825 1120 900V1110C850 995 640 1120 410 1045 175 970 25 1105-120 1230Z"/>
+    <path fill="url(#shadow)" d="M-120 1050C0 945 120 975 160 1030 235 925 390 950 425 1045 545 965 705 1005 725 1095 885 1005 1020 1050 1120 1020V1250H-120Z"/>
+    <path fill="url(#mist)" d="M800-100C680 30 740 140 855 150 805 260 900 345 1020 325 1000 410 1050 455 1120 465V640C935 575 785 590 695 460 595 310 580 145 655-100Z"/>
+  </g>
+</svg>

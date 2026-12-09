@@ -3,10 +3,37 @@
 
 #include "gtest/gtest.h"
 #include "../Board.h"
+#include "../BoardTopology.h"
+#include <stdexcept>
 
 using utility::Random;
 using namespace Board;
 
+TEST(CatanGraph, topologyDistinguishesSeaCoastAndLand) {
+    BoardTopology topology({{{1, 6}, true}, {{1, 10}, false}, {{3, 4}, true},
+                            {{1, 14}, false}});
+    const auto& coast = topology.edges().at({1, 8});
+    EXPECT_TRUE(coast.allowsRoad);
+    EXPECT_TRUE(coast.allowsShip);
+    EXPECT_EQ(coast.hexes.size(), 2u);
+    const auto& inland = topology.edges().at({2, 5});
+    EXPECT_TRUE(inland.allowsRoad);
+    EXPECT_FALSE(inland.allowsShip);
+    const auto& openSea = topology.edges().at({1, 12});
+    EXPECT_FALSE(openSea.allowsRoad);
+    EXPECT_TRUE(openSea.allowsShip);
+    EXPECT_EQ(openSea.hexes.size(), 2u);
+    EXPECT_EQ(topology.neighbors(0).size(), 2u);
+    EXPECT_TRUE(topology.vertices().at({0, 8}).touchesLand);
+    EXPECT_FALSE(topology.vertices().at({0, 12}).touchesLand);
+}
+
+TEST(CatanGraph, topologyRejectsInvalidCoordinates) {
+    const std::vector<TerrainHex> duplicate = {{{1, 6}, true}, {{1, 6}, false}};
+    const std::vector<TerrainHex> misaligned = {{{1, 6}, true}, {{1, 8}, true}};
+    EXPECT_THROW(BoardTopology{duplicate}, std::invalid_argument);
+    EXPECT_THROW(BoardTopology{misaligned}, std::invalid_argument);
+}
 
 TEST(CatanGraph, ShowGraph) {
     Random random(1589637194);

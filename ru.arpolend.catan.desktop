@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Колонизаторы
+Icon=ru.arpolend.catan
+Exec=/usr/bin/ru.arpolend.catan
+X-Nemo-Application-Type=silica-qt5
+
+[X-Aurora-Application]
+Orientation=All
+IconMode=Crop
+
+[X-Application]
+OrganizationName=ru.arpolend
+ApplicationName=catan

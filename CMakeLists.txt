@@ -50,6 +50,8 @@ set(
     model
     Model/Board.cpp
     Model/Board.h
+    Model/BoardTopology.cpp
+    Model/BoardTopology.h
 )
 
 set(
@@ -72,7 +74,7 @@ set(
 
 # Building project
 add_executable(project
-    ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/desktop_main.cpp
     ${PROTO_SRCS}
     ${GRPC_SRCS}
     ${model}
