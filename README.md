@@ -11,6 +11,10 @@
 - Морские карты, корабли, пираты, туман и золотые поля.
 - Редактор пользовательских карт и автоматическое сохранение.
 
+## Скриншоты
+
+<img src="images/store-cards/01-sever.png" alt="Северные открытия" width="32%"> <img src="images/store-cards/02-arhipelag.png" alt="Морские приключения" width="32%"> <img src="images/store-cards/03-sahara.png" alt="Путь через Сахару" width="32%">
+
 ## Сборка
 
 Откройте `ru.arpolend.catan.pro` в Aurora IDE с настроенным Aurora SDK и соберите приложение для целевого устройства.
