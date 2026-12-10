@@ -129,7 +129,7 @@ Page {
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
-                text: "Лицензия порта: WTFPL v2."
+                text: "Лицензия порта: GNU GPL 3.0."
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeExtraSmall
                 wrapMode: Text.Wrap

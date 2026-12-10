@@ -2,7 +2,7 @@ Name:       ru.arpolend.catan
 Summary:    Settlers of Catan for Aurora OS
 Version:    1.0.0
 Release:    7
-License:    WTFPL
+License:    GPL-3.0-only
 URL:        https://github.com/KaperD/HSE-C-Project--Settlers-of-Catan
 Source0:    %{name}-%{version}.tar.bz2
 
